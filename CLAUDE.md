@@ -86,7 +86,7 @@ Get hired → Training → Start client outreach → Big team meeting → First 
   links, `learningHubReady`). HTML elements use `data-content` / `data-content-link`, and a red
   bar appears if the file has a typo. New changeable content goes there, not in HTML.
 - Originals (photos, inspo) go in `private/`; only cleaned web copies go in `shared/`.
-- Planned hosting: free static hosting (likely GitHub Pages) from a repo MMG can own.
+- Hosting: free GitHub Pages from the `mmg-businessteam/mmg-onboarding` repo (MMG-owned org).
 
 ## Part 1: Preboarding page (nearly done)
 Goal: a warm welcome that sets expectations, so new AEs show up to training oriented.
@@ -121,8 +121,10 @@ Keep it light. It's read once or twice, not a reference library.
 **Before launch:**
 - [ ] Confirm everyone in the photos is OK being on a public page
 - [ ] Delete the old versions in `preboarding/backups/` once the design is final
-- [ ] Put it online (free GitHub Pages), then fill the two README placeholders (site
-      address and MMG's GitHub account)
+- [x] Put it online: live at https://mmg-businessteam.github.io/mmg-onboarding/preboarding/
+      (repo `mmg-businessteam/mmg-onboarding`, Pages from `main` / root; the root
+      `index.html` forwards to the preboarding page). Changes go live by committing and
+      pushing with GitHub Desktop.
 
 ## Part 2: Learning hub (starting now)
 **Build order:** a home page shell first (done), then the sales cycle section as the hub's spine.

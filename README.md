@@ -10,11 +10,16 @@ after they're hired. It has two parts:
   *It's still being built.* The welcome page's button to it says "Learning hub coming
   soon" until it's switched on (see [Turn on the learning hub button](#turn-on-the-learning-hub-button)).
 
-**Live site:** [PLACEHOLDER: website address once it's on GitHub Pages]
+**Live site (send this link to new AEs):**
+https://mmg-businessteam.github.io/mmg-onboarding/preboarding/
+(The shorter https://mmg-businessteam.github.io/mmg-onboarding/ also works. It forwards to
+the same page.)
 
 **Who owns it:** the **Advertising & Sales Manager** keeps it up to date each term.
-The site lives in [PLACEHOLDER: name of MMG's GitHub account] on GitHub. When the owner
-changes, make sure the new owner can sign in to that account.
+The site lives in MMG's GitHub organization, **mmg-businessteam**, in a repository called
+**mmg-onboarding** (https://github.com/mmg-businessteam/mmg-onboarding). When the owner
+changes, have an organization owner add the new person to **mmg-businessteam** (on GitHub:
+the organization's **People** tab → **Invite member**) before the old owner leaves.
 
 You don't need to know how to code to keep this site up to date. Almost everything you'll
 ever change is in **one file**.
@@ -61,7 +66,7 @@ roughly which line it's on. Nothing is permanently broken: fix the typo or undo 
 
 You don't need to download anything.
 
-1. Go to the site's page on GitHub and sign in.
+1. Go to https://github.com/mmg-businessteam/mmg-onboarding and sign in.
 2. Click the **`preboarding`** folder, then **`content.js`**.
 3. Click the **pencil icon** (✏️, "Edit this file") near the top right.
 4. Make your change, following the three rules above.
@@ -277,6 +282,7 @@ Only upload the specific files you mean to, one folder at a time.
 
 ```
 mmg-onboarding/
+├── index.html        ← just forwards the short address to the welcome page
 ├── README.md         ← this guide
 ├── CLAUDE.md         ← notes for the AI assistant (Claude) used to build the site
 ├── preboarding/      ← the welcome page

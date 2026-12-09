@@ -1,0 +1,26 @@
+# =========================================================
+# Files that must NEVER be uploaded to GitHub.
+# Everything in the GitHub repo is public, so private files stay here only.
+#
+# NOTE: this list only works when uploading with Git or GitHub Desktop.
+# Dragging files onto the GitHub website ignores it, so never drag in
+# anything from the folders below.
+# =========================================================
+
+# Survey responses, interview notes, and gap analysis (has AE names and comments)
+research/
+
+# Original photos (some include the GPS location where they were taken),
+# headshots, and design inspiration. Only the cleaned web copies in
+# shared/photos/ go online.
+private/
+
+# Old versions of the preboarding page
+preboarding/backups/
+
+# Files your computer and editor make on their own
+.claude/
+.DS_Store
+Thumbs.db
+*.tmp
+~$*

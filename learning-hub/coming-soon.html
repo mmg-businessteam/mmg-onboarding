@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coming soon | MMG Learning Hub</title>
+
+  <link rel="icon" type="image/png" href="../shared/mmg-logo.png">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;700&family=Geist:wght@400;500;700&display=swap">
+
+  <link rel="stylesheet" href="../shared/styles.css">
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+
+  <!-- One shared page for every section that isn't built yet.
+       Links point here as coming-soon.html?section=Section name,
+       and the name shows up in the heading below. -->
+
+  <header class="hub-header" id="hub-header">
+    <div class="hub-container hub-header-inner">
+      <a class="hub-brand" href="index.html">
+        <img src="../shared/mmg-logo.png" alt="">
+        <span>Learning Hub</span>
+      </a>
+
+      <!-- The menu is filled in from data/home.js (edit the groups there) -->
+      <nav class="hub-nav" id="hub-nav" aria-label="Learning hub sections"></nav>
+
+      <div class="hub-header-tools">
+        <a class="hub-search-link" href="index.html#search-input" aria-label="Search the hub">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </a>
+        <a class="hub-welcome-link" href="../preboarding/index.html">New here? Start with the welcome page</a>
+        <button class="hub-menu-button" id="hub-menu-button" type="button" aria-expanded="false" aria-controls="hub-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="hub-container soon-page">
+    <span class="soon-badge">Coming soon</span>
+    <h1 id="soon-title">This section is on its way</h1>
+    <p>
+      We're still building this part of the hub. In the meantime, your small team
+      manager is the best person to ask.
+    </p>
+    <a class="soon-back" href="index.html">Back to the hub</a>
+  </main>
+
+  <script src="data/home.js"></script>
+  <script src="hub.js"></script>
+  <script>
+    // Puts the section's name in the heading, e.g. "Outreach playbook is on its way"
+    const sectionName = new URLSearchParams(location.search).get("section");
+    if (sectionName) {
+      document.getElementById("soon-title").textContent = sectionName + " is on its way";
+      document.title = sectionName + " (coming soon) | MMG Learning Hub";
+    }
+  </script>
+</body>
+</html>

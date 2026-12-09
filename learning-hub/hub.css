@@ -1,0 +1,639 @@
+/* =========================================================
+   Learning hub styles
+   Builds on ../shared/styles.css (MMG colors, fonts, placeholders).
+   The hub has its own calmer look: white background, plain black
+   headings, thin borders, and MMG green for the main buttons.
+   ========================================================= */
+
+/* ---------- Page basics ---------- */
+
+body {
+  background: var(--color-surface);
+}
+
+/* Plain headings instead of the preboarding page's gradient caps */
+h1,
+h2,
+h3 {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+  color: var(--color-text);
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 6.5vw, 4.25rem);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.hub-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Hidden on screen but still read out by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Top bar ---------- */
+
+.hub-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hub-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem 2rem;
+  min-height: 4rem;
+}
+
+.hub-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.hub-brand img {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 8px;
+}
+
+.hub-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+/* Round search icon in the bar */
+.hub-search-link {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: var(--color-text);
+}
+
+.hub-search-link:hover,
+.hub-search-link:focus-visible {
+  background: var(--color-tint-gray);
+}
+
+.hub-welcome-link {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hub-welcome-link::after,
+.nav-welcome::after {
+  content: " →";
+}
+
+.hub-welcome-link:hover,
+.hub-welcome-link:focus-visible {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+/* Phone-only "Menu" button */
+.hub-menu-button {
+  display: none;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* ---------- Menu: dropdowns on laptops ---------- */
+
+.nav-list {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 500;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Small down-arrow that flips when the dropdown is open */
+.nav-trigger::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.12em) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.nav-trigger[aria-expanded="true"]::after {
+  transform: translateY(0.1em) rotate(-135deg);
+}
+
+.nav-trigger:hover,
+.nav-trigger[aria-expanded="true"] {
+  background: var(--color-tint-gray);
+}
+
+.nav-panel {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 0;
+  min-width: 15rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 4px rgba(20, 22, 19, 0.04), 0 16px 40px rgba(20, 22, 19, 0.12);
+  padding: 0.5rem;
+}
+
+.nav-item.is-open .nav-panel {
+  display: block;
+}
+
+.nav-panel-label,
+.nav-welcome {
+  display: none;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  background: var(--color-tint-gray);
+}
+
+.nav-links a[aria-current="page"] {
+  font-weight: 700;
+}
+
+/* ---------- Menu: one full list on phones and small tablets ---------- */
+
+@media (max-width: 899px) {
+  .hub-welcome-link {
+    display: none;
+  }
+
+  .hub-menu-button {
+    display: block;
+  }
+
+  .hub-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 16px 40px rgba(20, 22, 19, 0.12);
+    padding: 1rem 1.25rem 1.5rem;
+  }
+
+  .hub-header.menu-open .hub-nav {
+    display: block;
+  }
+
+  .nav-list {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .nav-trigger {
+    display: none;
+  }
+
+  .nav-panel {
+    display: block;
+    position: static;
+    min-width: 0;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .nav-panel-label {
+    display: block;
+    margin: 0 0 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  .nav-links a {
+    padding: 0.7rem 0;
+    font-size: 1.1rem;
+  }
+
+  .nav-welcome {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+}
+
+/* Phones: brand and tools only fit side by side if the hub name shrinks a bit */
+@media (max-width: 380px) {
+  .hub-brand {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- 1. Search hero ---------- */
+
+.hub-hero {
+  padding: clamp(3rem, 10vw, 7rem) 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+.hub-hero-inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.hub-hero h1 {
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* White search box sitting on a soft gray tray of shortcut buttons */
+.search-card {
+  width: 100%;
+  max-width: 760px;
+  background: var(--color-tint-gray);
+  border-radius: var(--radius-lg);
+  padding: 0.4rem 0.4rem 0;
+  text-align: left;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-lg) - 4px);
+  box-shadow: var(--shadow);
+  padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+}
+
+.search-icon {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--color-text);
+  padding: 0.6rem 0;
+}
+
+.search-box input::placeholder {
+  color: #8a8a86;
+}
+
+.search-box:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(152, 195, 85, 0.35);
+}
+
+/* Round MMG green arrow button */
+.search-go {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  cursor: pointer;
+}
+
+.search-go:hover {
+  filter: brightness(1.06);
+}
+
+.stuck-tray {
+  padding: 1rem 0.9rem 1.1rem;
+}
+
+.stuck-label {
+  margin: 0 0 0.65rem 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.stuck-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* White pill buttons */
+.stuck-chip {
+  display: inline-block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.stuck-chip:hover,
+.stuck-chip:focus-visible {
+  border-color: var(--color-text);
+}
+
+.search-note {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* Quick pulse when someone presses Enter in the placeholder search */
+.search-note.is-flashing .placeholder {
+  animation: note-flash 0.4s ease 3;
+}
+
+@keyframes note-flash {
+  50% { opacity: 0.35; }
+}
+
+/* ---------- Sections below the search ---------- */
+
+.hub-section {
+  padding: clamp(2rem, 5vw, 3.5rem) 0;
+  scroll-margin-top: 5rem;
+}
+
+.hub-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.hub-section-head h2 {
+  margin: 0;
+}
+
+/* Small gray "Coming soon" pill */
+.soon-badge {
+  display: inline-block;
+  background: var(--color-tint-gray);
+  color: var(--color-text-muted);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---------- 2. Sales cycle placeholder ---------- */
+
+.cycle-slot {
+  display: grid;
+  place-items: center;
+  gap: 0.75rem;
+  min-height: 14rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--color-bg);
+  border: 1px dashed #c9c9c4;
+  border-radius: var(--radius-lg);
+}
+
+.cycle-slot p {
+  max-width: 32em;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 3. Browse list (grouped like the top menu) ---------- */
+
+.browse-groups {
+  display: grid;
+  gap: 2rem;
+}
+
+.browse-group h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+
+.browse-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.browse-list li {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.browse-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 0.25rem;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.browse-title {
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.browse-arrow {
+  color: var(--color-text-muted);
+  transition: transform 0.15s ease;
+}
+
+.browse-row:hover .browse-title,
+.browse-row:focus-visible .browse-title {
+  text-decoration: underline;
+}
+
+.browse-row:hover .browse-arrow {
+  transform: translateX(3px);
+}
+
+/* Three columns on laptops */
+@media (min-width: 900px) {
+  .browse-groups {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 2.5rem;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.hub-footer {
+  margin-top: clamp(2rem, 6vw, 4rem);
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.95rem;
+}
+
+.hub-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hub-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hub-footer-brand img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 6px;
+}
+
+.hub-footer-brand p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.hub-footer-top {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hub-footer-top:hover,
+.hub-footer-top:focus-visible {
+  text-decoration: underline;
+}
+
+/* ---------- "Coming soon" page ---------- */
+
+.soon-page {
+  padding: clamp(4rem, 12vw, 8rem) 0;
+  text-align: center;
+}
+
+.soon-page h1 {
+  margin: 0.75rem 0 1rem;
+}
+
+.soon-page p {
+  max-width: 30em;
+  margin: 0 auto 2rem;
+  color: var(--color-text-muted);
+}
+
+.soon-back {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.75em 1.4em;
+  border-radius: 999px;
+}
+
+.soon-back:hover,
+.soon-back:focus-visible {
+  filter: brightness(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-note.is-flashing .placeholder {
+    animation: none;
+  }
+}

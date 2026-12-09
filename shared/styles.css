@@ -1,0 +1,592 @@
+/* =========================================================
+   MMG shared styles
+   Used by both /preboarding and /learning-hub.
+
+   To rebrand: change the values in the ":root" block below.
+   Everything else on the site reads from these variables.
+   ========================================================= */
+
+:root {
+  /* Main colors (MMG brand, taken from the logo and heading samples) */
+  --color-bg: #f7f7f5;           /* page background (off-white) */
+  --color-surface: #ffffff;      /* white cards */
+  --color-border: #e4e4e2;
+  --color-text: #231f20;         /* near-black body text */
+  --color-text-muted: #3d3d3d;   /* dark gray: softer than body text but easy to read (was #5c5c5c, the MMG logo gray) */
+
+  --color-dark: #333333;         /* charcoal: header, dark sections */
+  --color-dark-text: #ffffff;    /* text on the charcoal */
+  --color-dark-muted: #cfcfcf;   /* softer text on the charcoal */
+
+  --color-accent: #98c355;       /* MMG green (from the logo): buttons, highlights */
+  --color-accent-text: #231f20;  /* text on top of the MMG green */
+  --color-accent-strong: #5b8a26;/* darker MMG green, readable as small text on white */
+
+  /* Big heading gradient and outline (from the "ABOUT MMG" sample) */
+  --heading-gradient-top: #7fe1ef;    /* cyan */
+  --heading-gradient-bottom: #dcec7c; /* yellow-green */
+  --heading-outline: #231f20;
+
+  /* Soft panel tints (each section can use a different one) */
+  --color-tint-green: #edf5e2;
+  --color-tint-cyan: #e3f5f7;
+  --color-tint-lime: #f4f7dc;
+  --color-tint-gray: #ececea;
+
+  /* Placeholder highlight (so unfinished content is easy to spot) */
+  --color-placeholder-bg: #fff1a8;
+  --color-placeholder-text: #5c4800;
+
+  /* Fonts: Arvo (headings) + Lato (body), both free from Google Fonts.
+     They're loaded by a <link> in each page's <head>, which only loads the
+     weights used here: Arvo bold, Lato regular (400) and bold (700).
+     If they fail to load, the page falls back to similar built-in fonts. */
+  --font-body: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Sizing */
+  --content-width: 1200px;
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --space: 1rem;
+  --shadow: 0 1px 2px rgba(20, 22, 19, 0.04), 0 6px 20px rgba(20, 22, 19, 0.06);
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Respect people who've asked their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+/* Clear outline on whatever is selected with the keyboard (Tab key) */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* "Skip to content" link: hidden until a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-weight: 700;
+  padding: 0.6em 1em;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+}
+
+/* Big headings: heavy uppercase with the MMG cyan-to-lime gradient and a
+   dark outline. The gradient repeats on every line of a wrapped heading. */
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--heading-gradient-top); /* fallback if gradients aren't supported */
+  background: linear-gradient(var(--heading-gradient-top), var(--heading-gradient-bottom));
+  background-size: 100% 1.1em; /* one gradient per line (matches line-height) */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Outline drawn as four thin shadows around the letters */
+  filter:
+    drop-shadow(0.03em 0 0 var(--heading-outline))
+    drop-shadow(-0.03em 0 0 var(--heading-outline))
+    drop-shadow(0 0.03em 0 var(--heading-outline))
+    drop-shadow(0 -0.03em 0 var(--heading-outline));
+}
+
+/* High-contrast mode (e.g. Windows accessibility settings) removes the
+   gradient, which would leave the headings invisible. Show plain text instead. */
+@media (forced-colors: active) {
+  h1,
+  h2 {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: CanvasText;
+    filter: none;
+  }
+}
+
+/* Headings grow with the screen: smaller on phones, larger on laptops */
+h1 { font-size: clamp(2.2rem, 8vw, 4rem); }
+h2 { font-size: clamp(1.7rem, 6vw, 2.75rem); }
+
+/* Small headings: bold heading font in near-black (easier to read than green on light backgrounds),
+   all caps to match the big headings */
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1em;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* ---------- Layout ---------- */
+
+/* Centers content and keeps it from getting too wide */
+.container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 calc(var(--space) * 1.25);
+}
+
+/* Wider version for sections that should stretch nearly edge to edge */
+.container--wide {
+  max-width: 1440px;
+  padding: 0 clamp(1.25rem, 3vw, 3rem);
+}
+
+.section {
+  padding: clamp(4rem, 9vw, 7.5rem) 0;
+  /* Leaves room for the sticky header when jumping to a section */
+  scroll-margin-top: 4rem;
+}
+
+/* Section heading row: big title on the left, short intro on the right */
+.section-head {
+  display: grid;
+  gap: var(--space);
+  margin-bottom: calc(var(--space) * 2);
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+.section-head p {
+  color: var(--color-text-muted);
+  margin: 0;
+  max-width: 34em;
+}
+
+/* Two columns that stack into one on phones */
+.split {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+  align-items: start;
+}
+
+@media (min-width: 800px) {
+  .section-head {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+  }
+
+  .split {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--space) * 3);
+  }
+}
+
+/* ---------- Components ---------- */
+
+/* Big rounded colored block that holds a section's content */
+.panel {
+  background: var(--color-tint-green);
+  border: 4px solid var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: calc(var(--space) * 1.5);
+}
+
+.panel > :last-child {
+  margin-bottom: 0;
+}
+
+.panel--cyan { background: var(--color-tint-cyan); }
+.panel--lime { background: var(--color-tint-lime); }
+.panel--gray { background: var(--color-tint-gray); }
+
+@media (min-width: 800px) {
+  .panel {
+    padding: calc(var(--space) * 3);
+  }
+}
+
+/* White card that floats inside a panel */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: calc(var(--space) * 1.25);
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+/* Cards side by side (one column on phones, two on wider screens) */
+.card-grid {
+  display: grid;
+  gap: var(--space);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* A stack of white rows, each with a round icon, title, and detail line */
+.row-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.9rem 1.1rem;
+}
+
+.row-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-tint-green);
+  font-size: 1.25rem;
+}
+
+.row-title {
+  display: block;
+  min-width: 0; /* lets long text wrap inside the row instead of pushing out */
+  font-weight: 700;
+}
+
+.row-detail {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+/* Buttons: MMG green pill (main), charcoal pill, and a plain text link with an arrow */
+.button {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.7em 1.3em;
+  border-radius: 999px;
+  transition: filter 0.15s;
+}
+
+.button:hover,
+.button:focus-visible {
+  filter: brightness(1.06);
+}
+
+.button--dark {
+  background: var(--color-dark);
+  color: var(--color-dark-text);
+}
+
+.text-link {
+  display: inline-block;
+  padding: 0.6em 0; /* taller tap area on phones */
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.text-link::after {
+  content: " →";
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* List with MMG green check marks */
+.check-list {
+  list-style: none;
+  padding: 0;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.9em;
+  margin-bottom: 0.6em;
+}
+
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  display: grid;
+  place-items: center;
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+/* Checklist with real checkboxes, each item a white row */
+.checklist {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.checklist label {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+}
+
+.checklist input {
+  margin-top: 0.3em;
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+  accent-color: var(--color-dark);
+}
+
+/* ---------- Dark (charcoal) sections ---------- */
+
+.dark {
+  background: var(--color-dark);
+  color: var(--color-dark-text);
+}
+
+.dark .section-head p,
+.dark .muted {
+  color: var(--color-dark-muted);
+}
+
+.dark h3 {
+  color: var(--color-accent);
+}
+
+.dark .card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid var(--color-accent);
+  box-shadow: none;
+}
+
+/* ---------- Placeholders ----------
+   Wrap any unfinished content in <span class="placeholder">.
+   Search the HTML for "PLACEHOLDER" to find everything left to fill in. */
+
+.placeholder {
+  background: var(--color-placeholder-bg);
+  color: var(--color-placeholder-text);
+  font-weight: 700;
+  padding: 0.05em 0.35em;
+  border-radius: 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* A box standing in for a video, photo, or diagram */
+.placeholder-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  aspect-ratio: 16 / 10;
+  background: var(--color-placeholder-bg);
+  color: var(--color-placeholder-text);
+  font-weight: 700;
+  border: 2px dashed currentColor;
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+
+/* ---------- Full-width colored bands ----------
+   Put one of these on a <section> to color it edge to edge. */
+
+.band-green { background: var(--color-tint-green); }
+.band-cyan  { background: var(--color-tint-cyan); }
+.band-lime  { background: var(--color-tint-lime); }
+.band-brand { background: linear-gradient(120deg, var(--heading-gradient-top), var(--heading-gradient-bottom)); }
+
+/* Heading without the gradient/outline (for use on colorful backgrounds) */
+.heading-plain {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-text);
+  filter: none;
+}
+
+/* Centered version of the section heading row */
+.section-head--center {
+  text-align: center;
+  justify-items: center;
+}
+
+@media (min-width: 800px) {
+  .section-head--center {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Image slots ----------
+   A striped box that marks where a photo will go.
+   TO ADD A PHOTO: replace the whole <div class="image-slot ...">...</div>
+   with <img class="image-slot ..." src="../shared/photos/your-photo.jpg" alt="Describe the photo">
+   (keep the same classes so it stays the same size and shape). */
+
+.image-slot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: var(--space);
+  text-align: center;
+  font-size: 0.9rem;
+  border: 2px dashed #b9b9b4;
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(135deg, #ecece8 0 12px, #e4e4df 12px 24px);
+}
+
+.image-slot .placeholder::before {
+  content: "📷 ";
+}
+
+img.image-slot {
+  display: block;
+  padding: 0;
+  border: 0;
+  object-fit: cover;
+}
+
+.image-slot--wide   { aspect-ratio: 16 / 9; }
+.image-slot--banner { aspect-ratio: 21 / 9; }
+.image-slot--tall   { aspect-ratio: 4 / 5; }
+.image-slot--avatar { aspect-ratio: 1; width: 4.5rem; padding: 0; border-radius: 50%; }
+
+/* ---------- Scroll-in animation ----------
+   Anything with data-reveal fades and slides up when it scrolls into view.
+   Only active when JavaScript is running (the "js" class), so the page
+   still shows everything if scripts fail. */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Cards that lift slightly when hovered */
+.lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 2px 4px rgba(20, 22, 19, 0.05), 0 14px 32px rgba(20, 22, 19, 0.1);
+  }
+}
+
+/* ---------- Small helpers ---------- */
+
+/* Adds breathing room above an element (e.g. a heading after a card grid) */
+.spaced-top {
+  margin-top: 1.5rem;
+}

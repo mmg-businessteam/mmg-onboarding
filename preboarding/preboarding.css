@@ -1,0 +1,1280 @@
+/* =========================================================
+   Preboarding page styles
+   Only things specific to this page live here.
+   Colors and fonts come from ../shared/styles.css.
+
+   Each section has its own layout so the page doesn't feel
+   repetitive. They're in the same order as index.html.
+   ========================================================= */
+
+/* ---------- Top bar ----------
+   Stays at the top of the screen the whole time you scroll. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #3d3d3d; /* a shade lighter than the charcoal banner so the bar stands apart */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-dark-text);
+  transition: box-shadow 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  min-height: 3.5rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+/* MMG logo (square gray badge from ../shared/mmg-logo.png).
+   A little smaller on phones so the top bar takes less of the screen. */
+.logo-img {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 6px;
+}
+
+.header-button {
+  padding: 0.5em 1.1em;
+  font-size: 0.95rem;
+}
+
+/* Section links: a sideways-scrolling row under the logo on phones,
+   and inline in the middle of the bar on wider screens */
+.page-nav ul {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 calc(var(--space) * 1.25) 0.25rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  /* Fades out the right edge as a hint that the row swipes sideways */
+  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+
+.page-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem; /* comfortable tap size on phones */
+  padding: 0 0.8em;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--color-dark-text);
+  transition: background 0.2s, color 0.2s;
+}
+
+.page-nav a:hover,
+.page-nav a:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* The section you're currently reading (set by preboarding.js) */
+.page-nav a.is-active {
+  background: rgba(152, 195, 85, 0.2);
+  color: var(--color-accent);
+}
+
+.page-nav--wide {
+  display: none;
+}
+
+/* The bar is taller on phones (two rows), so jump links stop a bit lower */
+main,
+.section {
+  scroll-margin-top: 6.5rem;
+}
+
+@media (min-width: 900px) {
+  main,
+  .section {
+    scroll-margin-top: 4.5rem;
+  }
+
+  .site-header .container {
+    min-height: 4rem;
+  }
+
+  .logo-img {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .page-nav--wide {
+    display: block;
+  }
+
+  .page-nav--wide ul {
+    padding: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .page-nav--narrow {
+    display: none;
+  }
+}
+
+/* ---------- 1. Welcome banner (charcoal, fills the first screen) ---------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 6.5rem);
+  min-height: calc(100svh - 6.5rem);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 2rem;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  flex: 1;
+}
+
+.hero-lead {
+  font-size: 1.2rem;
+  max-width: 30em;
+}
+
+.hero .button-row {
+  margin-top: 1.75rem;
+}
+
+/* Team photo on the right of the banner */
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-color: rgba(255, 255, 255, 0.25);
+  object-position: 50% 70%; /* which part of a tall picture stays in view (here, the logo) */
+}
+
+/* ---------- Customer strip (inside "Who is MMG") ----------
+   Label on the left, logos scrolling sideways on the right.
+   preboarding.js builds the logos from data/customers.js. */
+
+.customers-inner {
+  display: grid;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.customers-label {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.marquee {
+  min-width: 0; /* lets the strip stay inside its column instead of stretching the page */
+  overflow: hidden;
+  /* Fades the logos out at both edges */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Holds two copies of the list side by side; sliding by half makes a seamless loop */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.marquee-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.customer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem; /* space between an icon and its name */
+  height: 3rem;
+  margin-right: 3rem;
+  white-space: nowrap;
+}
+
+/* Logos show in soft gray (color logos are turned gray) and darken on hover */
+.customer img {
+  display: block;
+  max-height: 2.5rem;
+  max-width: 9rem;
+  filter: grayscale(1);
+  opacity: 0.65;
+  transition: filter 0.3s, opacity 0.3s;
+}
+
+.customer img:hover {
+  filter: none;
+  opacity: 1;
+}
+
+/* Customers without a logo show their name instead */
+.customer-name {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 4rem;
+  }
+
+  /* Banner fills the first screen (under the top bar) */
+  .hero {
+    min-height: calc(100vh - 4rem);
+    min-height: calc(100svh - 4rem);
+  }
+
+  .customers-inner {
+    grid-template-columns: 13rem 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ---------- 2. Who is MMG ----------
+   Three blocks: (a) heading + photo, then the partner logo strip,
+   (b) the awards statement, (c) photo + "what makes us different" cards. */
+
+/* Space between the three blocks */
+.about-partners,
+.about-awards,
+.about-values {
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+/* a) Heading and one-liner, photo on the right */
+.about-mission {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.about-tagline {
+  max-width: 30em;
+  margin: 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Square so the labels around the edges of the bridge diagram aren't cut off */
+.about-photo {
+  border-radius: var(--radius-lg);
+  aspect-ratio: 1 / 1;
+}
+
+/* Partner logo strip sits under block (a) instead of under the banner */
+.about-partners {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* b) Big awards statement on the left, details and the award list on the right */
+.about-awards {
+  display: grid;
+  gap: 2rem;
+}
+
+.awards-statement {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.awards-highlight {
+  color: var(--color-accent-strong);
+}
+
+.awards-detail h3 {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.awards-detail > p {
+  color: var(--color-text-muted);
+}
+
+.award-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+/* Each award: year in green on top, name underneath, who gave it below */
+.award {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.award-year {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--color-accent-strong);
+}
+
+.award-name {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.award-from {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* c) Photo on the left, "what makes us different" on the right */
+.about-values {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.about-values-photo {
+  border-radius: var(--radius-lg);
+  aspect-ratio: 1 / 1;
+}
+
+.about-values-title {
+  margin-bottom: 1rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--color-text);
+}
+
+/* Second paragraph under the one-liner: same look as .about-tagline */
+.about-intro {
+  max-width: 30em;
+  margin: 1rem 0 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.value-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.value-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.4rem;
+}
+
+.value-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Same gray icon square as the other cards on the page */
+.value-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: var(--color-tint-gray);
+  color: var(--color-text-muted);
+}
+
+.value-card h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.value-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 900px) {
+  .about-mission {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+  }
+
+  .about-awards {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 5rem;
+  }
+
+  .about-values {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+}
+
+/* ---------- 3. Training (details + agenda timeline) ---------- */
+
+.training-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.section-intro {
+  color: var(--color-text-muted);
+  max-width: 34em;
+}
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  font-size: 0.92rem;
+}
+
+/* Same gray icon square as the "Who to go to for what" cards */
+.fact-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.4rem;
+  border-radius: 12px;
+  background: var(--color-tint-gray);
+  color: var(--color-text-muted);
+}
+
+.fact-label {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.questions-note {
+  border-left: 4px solid var(--color-accent);
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+
+/* Agenda timeline: a gray line with a green line that grows as you scroll
+   (preboarding.js sets --progress from 0 to 1) */
+.timeline {
+  --progress: 0;
+  position: relative;
+  list-style: none;
+  margin: 1.5rem 0 1rem;
+  padding: 0;
+}
+
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  width: 3px;
+  margin-left: -1.5px;
+  background: rgba(35, 31, 32, 0.12);
+}
+
+.timeline::after {
+  background: var(--color-accent);
+  transform-origin: top;
+  transform: scaleY(var(--progress));
+}
+
+.timeline-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.85rem 0;
+}
+
+.step-dot {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 3px solid rgba(35, 31, 32, 0.12);
+  font-family: var(--font-heading);
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+.step-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  transition: color 0.3s;
+}
+
+/* A step the reader has scrolled past */
+.timeline-step.is-active .step-dot {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  transform: scale(1.1);
+}
+
+.timeline-step.is-active .step-title {
+  color: var(--color-text);
+}
+
+/* Without JavaScript, show every step as active */
+html:not(.js) .timeline::after {
+  transform: none;
+}
+
+html:not(.js) .step-title {
+  color: var(--color-text);
+}
+
+.timeline-note {
+  padding-left: 3.75rem;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 900px) {
+  .training-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .timeline-step {
+    padding: 1.4rem 0;
+  }
+}
+
+/* ---------- 4. Who's who (org chart + "who to ask" tiles) ---------- */
+
+.org-chart {
+  margin: 0 0 3rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.org-chart figcaption {
+  margin-top: 1.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* One box per person or team */
+.org-node {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  max-width: 11rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.org-role {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.org-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-accent-strong);
+}
+
+/* Top of the chart: charcoal, like the header */
+.org-node--top {
+  background: var(--color-dark);
+  border-color: var(--color-dark);
+  color: var(--color-dark-text);
+}
+
+.org-node--top .org-name {
+  color: var(--color-accent);
+  font-size: 1.15rem;
+}
+
+/* The managers between "You!" and the top */
+.org-node--path {
+  background: var(--color-tint-green);
+  border-color: var(--color-accent);
+}
+
+/* "You!" */
+.org-node--you {
+  background: var(--color-accent);
+  border-color: var(--color-accent-strong);
+  color: var(--color-accent-text);
+  font-family: var(--font-heading);
+}
+
+.org-node--you .org-role {
+  font-size: 1.05rem;
+}
+
+/* Connecting lines are drawn with the boxes' ::before and ::after.
+   Phones: an indented list, read top to bottom */
+.org-tree {
+  --org-line: #bdbdb8; /* color of the connecting lines */
+}
+
+.org-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 999.98px) {
+  .org-tree ul ul {
+    margin-left: 1.25rem;
+  }
+
+  .org-tree ul ul > li {
+    position: relative;
+    padding: 0.6rem 0 0 1.4rem;
+  }
+
+  /* Elbow from the line into each box */
+  .org-tree ul ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.1rem;
+    height: 2rem;
+    border-left: 2px solid var(--org-line);
+    border-bottom: 2px solid var(--org-line);
+    border-bottom-left-radius: 8px;
+  }
+
+  /* Line continuing down to the next box at the same level */
+  .org-tree ul ul > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-left: 2px solid var(--org-line);
+  }
+
+  .org-node {
+    align-items: flex-start;
+    text-align: left;
+    max-width: none;
+  }
+}
+
+/* Laptops: a classic top-down tree */
+@media (min-width: 1000px) {
+  .org-tree {
+    --line: 2px solid var(--org-line);
+    --drop: 1.5rem;
+  }
+
+  .org-tree ul {
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .org-tree li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: var(--drop) 0.4rem 0;
+  }
+
+  .org-tree > ul > li {
+    padding-top: 0;
+  }
+
+  /* Gap under each box, then the line down from the box */
+  .org-tree ul ul {
+    padding-top: var(--drop);
+  }
+
+  .org-tree ul ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: var(--drop);
+    border-left: var(--line);
+  }
+
+  /* Horizontal line across the siblings, plus a short drop into each box */
+  .org-tree ul ul > li::before,
+  .org-tree ul ul > li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: var(--drop);
+    border-top: var(--line);
+  }
+
+  .org-tree ul ul > li::before { right: 50%; }
+  .org-tree ul ul > li::after  { left: 50%; border-left: var(--line); }
+
+  .org-tree ul ul > li:first-child::before,
+  .org-tree ul ul > li:last-child::after {
+    border-top: 0;
+  }
+
+  .org-tree ul ul > li:first-child::after { border-top-left-radius: 10px; }
+  .org-tree ul ul > li:last-child::before {
+    border-right: var(--line);
+    border-top-right-radius: 10px;
+  }
+
+  .org-tree ul ul > li:only-child::before { display: none; }
+  .org-tree ul ul > li:only-child::after  { border-top: 0; border-radius: 0; }
+}
+
+.ask-heading {
+  margin-bottom: 1.25rem;
+}
+
+.ask-grid {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ask-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+}
+
+.ask-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.4rem;
+  border-radius: 12px;
+  background: var(--color-tint-gray);
+  color: var(--color-text-muted); /* the icon's line color */
+}
+
+.ask-topic {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.ask-who {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 600px) {
+  .ask-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .ask-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- 5. Meetings (two contrasting cards) ---------- */
+
+.meeting-pair {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.meeting-card {
+  overflow: hidden;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* Card titles ("Big team", "Small team") stay in regular case, unlike section headings */
+.meeting-card h3 {
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--color-accent-strong);
+}
+
+.meeting-card .image-slot {
+  border-radius: 0;
+  border-width: 0 0 2px;
+}
+
+/* Real meeting photos: no dashed placeholder line, crop kept low so faces stay in frame */
+.meeting-card img.meeting-photo {
+  border: 0;
+  object-position: 50% 70%;
+}
+
+.meeting-body {
+  padding: 1.75rem;
+}
+
+.meeting-body > :last-child {
+  margin-bottom: 0;
+}
+
+.meeting-card--dark {
+  background: var(--color-dark);
+  color: var(--color-dark-text);
+}
+
+.meeting-card--dark h3 {
+  color: var(--color-accent);
+}
+
+@media (min-width: 800px) {
+  .meeting-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- 6. Success stories (people on the left, quote on the right) ---------- */
+
+.dark .image-slot {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: repeating-linear-gradient(135deg, #3d3d3d 0 12px, #383838 12px 24px);
+}
+
+.stories {
+  display: grid;
+  gap: 1rem;
+}
+
+.story-tabs {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* One row per person */
+.story-tab {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-dark-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.story-tab:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.story-tab.is-active {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.story-photo {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.story-photo--empty {
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  background: repeating-linear-gradient(135deg, #3d3d3d 0 8px, #383838 8px 16px);
+}
+
+.story-tab.is-active .story-photo--empty {
+  border-color: var(--color-border);
+  background: repeating-linear-gradient(135deg, var(--color-tint-gray) 0 8px, var(--color-bg) 8px 16px);
+}
+
+.story-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.story-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* Where they work now, under their name */
+.story-now {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.story-tab.is-active .story-now {
+  color: var(--color-accent-strong);
+}
+
+.story-now.placeholder {
+  color: var(--color-placeholder-text);
+  font-weight: 400;
+}
+
+/* The big quote panel: MMG green with soft rings */
+.story-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 16rem;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  background:
+    repeating-radial-gradient(circle at 70% 40%, rgba(255, 255, 255, 0) 0 2.5rem, rgba(255, 255, 255, 0.14) 2.5rem 5rem),
+    linear-gradient(160deg, var(--heading-gradient-bottom), var(--color-accent));
+}
+
+.story-quote {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  line-height: 1.35;
+}
+
+/* Long quotes: big first sentence, then regular text */
+.story-quote-lead {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.story-quote-rest {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+/* Big decorative quotation mark */
+.story-quote::before {
+  content: "\201C";
+  display: block;
+  font-size: 3em;
+  line-height: 0.7;
+  color: var(--color-dark);
+}
+
+.story-credit {
+  margin: 0;
+  font-weight: 700;
+}
+
+.story-credit::before {
+  content: "— ";
+}
+
+.story-panel.is-changing > * {
+  animation: story-fade 0.45s ease both;
+}
+
+@keyframes story-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (min-width: 900px) {
+  .stories {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .story-tab {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-panel.is-changing > * {
+    animation: none !important;
+  }
+}
+
+/* ---------- 7. Setup checklist with progress bar ---------- */
+
+.setup-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* The progress bar only appears when JavaScript is running */
+.progress {
+  display: none;
+  margin-top: 1.5rem;
+  max-width: 24rem;
+}
+
+.js .progress {
+  display: block;
+}
+
+.progress-label {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.progress-bar {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: rgba(35, 31, 32, 0.1);
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--done, 0) * 100%);
+  border-radius: inherit;
+  background: var(--color-accent-strong);
+  transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.progress-done {
+  margin-top: 0.75rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.progress.is-complete .progress-done {
+  opacity: 1;
+  transform: none;
+}
+
+/* Checked tasks turn green */
+.checklist label {
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.checklist label:has(input:checked) {
+  background: var(--color-tint-green);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+
+/* Links inside a task (like "Open AdPro") in MMG green so they stand out */
+.checklist .text-link {
+  padding: 0;
+  color: var(--color-accent-strong);
+}
+
+@media (min-width: 900px) {
+  .setup-grid {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+}
+
+/* ---------- 8. After training (gradient band) ---------- */
+
+.next-step {
+  text-align: center;
+}
+
+.next-step .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.next-step h2 {
+  max-width: 16em;
+  font-size: clamp(1.9rem, 6vw, 3.25rem);
+}
+
+.next-step p {
+  max-width: 32em;
+  font-size: 1.1rem;
+  margin-bottom: 1.75rem;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding: 2.5rem 0;
+  font-size: 0.95rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-logo {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 6px;
+}
+
+/* Logo with the org name beside it */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.footer-brand p {
+  opacity: 0.8;
+}
+
+.footer-top {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-top:hover,
+.footer-top:focus-visible {
+  text-decoration: underline;
+}
+
+/* ---------- Less motion ----------
+   Stops the scrolling strip for people who've asked their device to
+   reduce motion. The strip shows as a plain list. */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track,
+  .marquee-list {
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .marquee-list[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ---------- Content file helpers ---------- */
+
+/* Anything hidden by the script (e.g. a link left blank in content.js)
+   stays hidden even if its style says otherwise */
+[hidden] {
+  display: none !important;
+}
+
+/* The learning hub button before learningHubReady is true:
+   looks like the button, but faded and not clickable */
+.button--soon {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.button--soon:hover {
+  filter: none;
+}
+
+/* Shown at the top of the page only if content.js has a typo */
+.content-error {
+  position: relative;
+  z-index: 100;
+  padding: 0.9rem 1rem;
+  background: #b3261e;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}

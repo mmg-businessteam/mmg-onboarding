@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MMG Learning Hub</title>
+  <meta name="description" content="Answers for Mustang Media Group Account Executives: outreach, pricing, objections, and how deals work.">
+
+  <!-- Browser tab icon, and the color of the phone's address bar -->
+  <link rel="icon" type="image/png" href="../shared/mmg-logo.png">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Fonts (free from Google Fonts): Instrument Sans for headings, Geist for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;700&family=Geist:wght@400;500;700&display=swap">
+
+  <!-- Shared MMG colors and fonts (also used by the preboarding page) -->
+  <link rel="stylesheet" href="../shared/styles.css">
+  <!-- Styles only for the learning hub -->
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =====================================================
+       TOP BAR: logo, hub name, and a link back to the welcome page
+       ===================================================== -->
+  <header class="hub-header" id="hub-header">
+    <div class="hub-container hub-header-inner">
+      <a class="hub-brand" href="index.html">
+        <img src="../shared/mmg-logo.png" alt="">
+        <span>Learning Hub</span>
+      </a>
+
+      <!-- The menu is filled in from data/home.js (edit the groups there) -->
+      <nav class="hub-nav" id="hub-nav" aria-label="Learning hub sections"></nav>
+
+      <div class="hub-header-tools">
+        <a class="hub-search-link" href="index.html#search-input" aria-label="Search the hub">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </a>
+        <a class="hub-welcome-link" href="../preboarding/index.html">New here? Start with the welcome page</a>
+        <button class="hub-menu-button" id="hub-menu-button" type="button" aria-expanded="false" aria-controls="hub-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- =====================================================
+         1. SEARCH: big question, search box, "I'm stuck on..." buttons
+         The buttons come from data/home.js.
+         ===================================================== -->
+    <section class="hub-hero">
+      <div class="hub-container hub-hero-inner">
+        <h1>What do you need help with?</h1>
+
+        <div class="search-card">
+          <form class="search-box" id="search-form" role="search">
+            <label class="visually-hidden" for="search-input">Search the learning hub</label>
+            <svg class="search-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="search-input" type="search" placeholder="Search the hub…" autocomplete="off">
+            <button class="search-go" type="submit" aria-label="Search">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <div class="stuck-tray">
+            <p class="stuck-label" id="stuck-label">I'm stuck on…</p>
+            <ul class="stuck-list" id="stuck-list" aria-labelledby="stuck-label"></ul>
+          </div>
+        </div>
+
+        <p class="search-note" id="search-note">
+          <span class="placeholder">[PLACEHOLDER: search isn't working yet. Use the buttons above for now]</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         2. SALES CYCLE: reserved spot for the overview (stages come later)
+         ===================================================== -->
+    <section class="hub-section" id="sales-cycle">
+      <div class="hub-container">
+        <div class="hub-section-head">
+          <h2>Sales cycle</h2>
+          <span class="soon-badge">Coming soon</span>
+        </div>
+        <div class="cycle-slot">
+          <p>The life of a deal, stage by stage: what you do, which tool to use, and who to ask.</p>
+          <span class="placeholder">[PLACEHOLDER: sales cycle overview]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. BROWSE: every section of the hub (from data/home.js)
+         ===================================================== -->
+    <section class="hub-section" id="browse">
+      <div class="hub-container">
+        <div class="hub-section-head">
+          <h2>Browse the hub</h2>
+        </div>
+        <div class="browse-groups" id="browse-groups"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="hub-footer">
+    <div class="hub-container hub-footer-inner">
+      <div class="hub-footer-brand">
+        <img src="../shared/mmg-logo.png" alt="">
+        <p>Mustang Media Group &middot; Cal Poly, San Luis Obispo</p>
+      </div>
+      <a class="hub-footer-top" href="#">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Data file first, then the script that puts it on the page -->
+  <script src="data/home.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>
